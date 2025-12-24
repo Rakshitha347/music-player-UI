@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thaalam Beat Music Player UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Thaalam Beat</div>
+        <nav class="menu">
+            <a href="#" class="active">Home</a>
+            <a href="#">Music</a>
+            <a href="#">Podcasts</a>
+            <a href="#">Liked Songs</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Now Playing -->
+        <section class="now-playing">
+
+            <div class="album-art">
+                <img src="play.jpg" alt="Album Art">
+            </div>
+
+            <div class="song-info">
+                <h2 id="song-title">Voice of Vijay</h2>
+                <p id="song-artist">VIJAY</p>
+
+                <audio id="audio-player" controls>
+                    <source src="song1.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <!-- FIXED CONTROLS -->
+            <div class="player-controls">
+                <button class="control-btn">⏮</button>
+                <button class="control-btn play">▶</button>
+                <button class="control-btn">⏭</button>
+            </div>
+
+        </section>
+
+        <!-- Playlist -->
+        <section class="song-list">
+            <h3>Top Tracks</h3>
+            <ul>
+                <li onclick="playSong('song1.mp3','Vaadi vaadi','Vijay')">
+                    <img src="play1.jpg">
+                    <div class="song-text">
+                        <h4>Vaadi vaadi</h4>
+                        <p>Vijay</p>
+                    </div>
+                </li>
+                <hr>
+                <li onclick="playSong('song2.mp3','kandangi kandangi','vijay and shreya Ghoshal')">
+                    <img src="play2.jpg">
+                    <div class="song-text">
+                        <h4>kandangi kandangi</h4>
+                        <p>vijay and shreya Ghoshal</p>
+                    </div>
+                </li>
+               <hr>
+                <li onclick="playSong('song3.mp3','Selfie pula','Vijay')">
+                    <img src="play3.jpg">
+                    <div class="song-text">
+                        <h4>Selfie pula</h4>
+                        <p>Vijay</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script>
+  
+function playSong(src, title, artist) {
+    const audio = document.getElementById("audio-player");
+    document.getElementById("song-title").textContent = title;
+    document.getElementById("song-artist").textContent = artist;
+    audio.src = src;
+    audio.play();
+}
+</script>
+
+</body>
+</html>
